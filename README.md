@@ -2,7 +2,7 @@
 
 Explore one day of synthetic retail sales across **500 stores**. PySpark removes replays and precomputes 15-minute sales totals. The static Next.js dashboard uses DuckDB-Wasm to query those saved Parquet aggregates in your browser. No live Spark cluster is required.
 
-**Live demo** · Deployment pending &nbsp; · &nbsp; [Run the dashboard](docs/DASHBOARD.md) · [Mobile view](docs/dashboard-mobile.png) · [Pipeline code](pipeline.py)
+[**Open the live dashboard**](https://retailpulse-spark.vercel.app/) &nbsp; · &nbsp; [Run the dashboard](docs/DASHBOARD.md) · [Mobile view](docs/dashboard-mobile.png) · [Pipeline code](pipeline.py)
 
 ![RetailPulse sales overview with hourly revenue, regional shares and store rankings](docs/dashboard-desktop.png)
 
