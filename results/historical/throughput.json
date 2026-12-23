@@ -1,0 +1,8 @@
+{
+  "highest_tested_sustainable_sales_per_s": 14142,
+  "lowest_tested_failure_above_best": 20000,
+  "retail_peak_pos_sales_per_s": 100,
+  "retail_burst_pos_sales_per_s": 1000,
+  "linear_slot_estimate_for_pos_burst": 1,
+  "assumptions": "Eight-slot same-host calibration and linear rate per slot. POS sales only, compact payload, source rate before replay injection."
+}

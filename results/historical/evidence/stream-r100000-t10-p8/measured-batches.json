@@ -1,0 +1,15 @@
+[
+  {
+    "batch_id": 2,
+    "trigger_ms": 29274,
+    "input_rows": 2300000,
+    "committed_offset_s": 41,
+    "elapsed_source_s": 41.004,
+    "lag_s": 29.278000000000006,
+    "input_rows_per_second": 102568.67641812345,
+    "processed_rows_per_second": 78565.32877882152,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 46000,
+    "watermark_dropped": 0
+  }
+]

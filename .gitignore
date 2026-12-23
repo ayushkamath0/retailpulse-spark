@@ -1,0 +1,17 @@
+# Local data, runtime and benchmark evidence (never publish raw logs)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+runs/
+work/
+spark-warehouse/
+artifacts/
+metastore_db/
+event-logs/
+*.log
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

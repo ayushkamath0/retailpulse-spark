@@ -1,0 +1,122 @@
+[
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 0,
+    "region_id": 0,
+    "sales": 4,
+    "total_cents": 340320
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 2,
+    "region_id": 2,
+    "sales": 1,
+    "total_cents": 72685
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 3,
+    "region_id": 3,
+    "sales": 1,
+    "total_cents": 91445
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 13,
+    "region_id": 3,
+    "sales": 1,
+    "total_cents": 59504
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 16,
+    "region_id": 6,
+    "sales": 1,
+    "total_cents": 188273
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 22,
+    "region_id": 2,
+    "sales": 1,
+    "total_cents": 99845
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 31,
+    "region_id": 1,
+    "sales": 1,
+    "total_cents": 39185
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 38,
+    "region_id": 8,
+    "sales": 1,
+    "total_cents": 53124
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 39,
+    "region_id": 9,
+    "sales": 1,
+    "total_cents": 135606
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 46,
+    "region_id": 6,
+    "sales": 1,
+    "total_cents": 86405
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 49,
+    "region_id": 9,
+    "sales": 1,
+    "total_cents": 183323
+  },
+  {
+    "window": {
+      "start": "2024-12-31T22:00:00.000Z",
+      "end": "2024-12-31T22:15:00.000Z"
+    },
+    "store_id": 51,
+    "region_id": 1,
+    "sales": 1,
+    "total_cents": 128317
+  }
+]

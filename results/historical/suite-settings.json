@@ -1,0 +1,12 @@
+{
+  "serial_fraction_prediction": 0.1,
+  "initial_stream_rates": [
+    1000,
+    10000,
+    40000,
+    100000
+  ],
+  "refinement_steps": 2,
+  "stream_trigger_s": 10,
+  "stream_shuffle_partitions": 8
+}

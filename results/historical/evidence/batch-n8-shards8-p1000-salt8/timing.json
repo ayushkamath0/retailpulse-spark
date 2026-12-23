@@ -1,0 +1,16 @@
+{
+  "kind": "batch",
+  "case": "batch-n8-shards8-p1000-salt8",
+  "slots": 8,
+  "shuffle_partitions": 1000,
+  "salt_buckets": 8,
+  "shards": 8,
+  "seed": 43306330,
+  "runtime_s": 69.126760463,
+  "sales_per_s": 144661.77690118266,
+  "gold_windows": 48000,
+  "unique_sales": 10000000,
+  "total_cents": 1000729596556,
+  "group_checksum": "-585790476045474940071",
+  "application_id": "local-1796105928735"
+}

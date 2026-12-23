@@ -1,0 +1,67 @@
+[
+  {
+    "batch_id": 4,
+    "trigger_ms": 5064,
+    "input_rows": 90000,
+    "committed_offset_s": 44,
+    "elapsed_source_s": 44.326,
+    "lag_s": 5.390000000000001,
+    "input_rows_per_second": 10176.3907734057,
+    "processed_rows_per_second": 17772.511848341233,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 1800,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 5,
+    "trigger_ms": 4350,
+    "input_rows": 100000,
+    "committed_offset_s": 54,
+    "elapsed_source_s": 54.325,
+    "lag_s": 4.674999999999997,
+    "input_rows_per_second": 10001.00010001,
+    "processed_rows_per_second": 22988.505747126437,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2000,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 6,
+    "trigger_ms": 4910,
+    "input_rows": 100000,
+    "committed_offset_s": 64,
+    "elapsed_source_s": 64.325,
+    "lag_s": 5.234999999999999,
+    "input_rows_per_second": 10000.0,
+    "processed_rows_per_second": 20362.451639177358,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2000,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 7,
+    "trigger_ms": 3549,
+    "input_rows": 100000,
+    "committed_offset_s": 74,
+    "elapsed_source_s": 74.326,
+    "lag_s": 3.875,
+    "input_rows_per_second": 9999.000099990002,
+    "processed_rows_per_second": 28176.951253874333,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2000,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 8,
+    "trigger_ms": 5721,
+    "input_rows": 100000,
+    "committed_offset_s": 84,
+    "elapsed_source_s": 84.325,
+    "lag_s": 6.0460000000000065,
+    "input_rows_per_second": 10001.00010001,
+    "processed_rows_per_second": 17476.406850751486,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2000,
+    "watermark_dropped": 0
+  }
+]

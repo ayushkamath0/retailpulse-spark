@@ -1,0 +1,4 @@
+# Keep the original bytes of archived CSVs and other experiment artifacts.
+results/** -text
+*.py text eol=lf
+*.yml text eol=lf

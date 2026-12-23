@@ -1,0 +1,80 @@
+[
+  {
+    "batch_id": 5,
+    "trigger_ms": 2172,
+    "input_rows": 141420,
+    "committed_offset_s": 42,
+    "elapsed_source_s": 42.722,
+    "lag_s": 2.8939999999999984,
+    "input_rows_per_second": 14142.0,
+    "processed_rows_per_second": 65110.497237569056,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2829,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 6,
+    "trigger_ms": 2021,
+    "input_rows": 141420,
+    "committed_offset_s": 52,
+    "elapsed_source_s": 52.722,
+    "lag_s": 2.743000000000002,
+    "input_rows_per_second": 14142.0,
+    "processed_rows_per_second": 69975.25977238991,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2828,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 7,
+    "trigger_ms": 2421,
+    "input_rows": 141420,
+    "committed_offset_s": 62,
+    "elapsed_source_s": 62.722,
+    "lag_s": 3.1430000000000007,
+    "input_rows_per_second": 14142.0,
+    "processed_rows_per_second": 58413.878562577454,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2829,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 8,
+    "trigger_ms": 1945,
+    "input_rows": 141420,
+    "committed_offset_s": 72,
+    "elapsed_source_s": 72.722,
+    "lag_s": 2.6670000000000016,
+    "input_rows_per_second": 14142.0,
+    "processed_rows_per_second": 72709.51156812339,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2828,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 9,
+    "trigger_ms": 5073,
+    "input_rows": 141420,
+    "committed_offset_s": 82,
+    "elapsed_source_s": 82.723,
+    "lag_s": 5.7960000000000065,
+    "input_rows_per_second": 14140.58594140586,
+    "processed_rows_per_second": 27876.995860437608,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2828,
+    "watermark_dropped": 0
+  },
+  {
+    "batch_id": 10,
+    "trigger_ms": 2818,
+    "input_rows": 141420,
+    "committed_offset_s": 92,
+    "elapsed_source_s": 92.723,
+    "lag_s": 3.540999999999997,
+    "input_rows_per_second": 14142.0,
+    "processed_rows_per_second": 50184.528034066716,
+    "sink_output_rows": -1,
+    "duplicates_dropped": 2829,
+    "watermark_dropped": 0
+  }
+]

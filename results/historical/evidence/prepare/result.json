@@ -1,0 +1,29 @@
+{
+  "bronze_sales": 10200000,
+  "duplicate_rows": 200000,
+  "bronze_cents": 1020755829334,
+  "distinct_ids": 10000000,
+  "late_unique_sales": 100184,
+  "max_late_seconds": 7200,
+  "unique_cents": 1000729596556,
+  "expected_gold": {
+    "gold_windows": 48000,
+    "unique_sales": 10000000,
+    "total_cents": 1000729596556,
+    "group_checksum": "-585790476045474940071"
+  },
+  "store_count": 500,
+  "seed": 43306330,
+  "shards": 8,
+  "unique_sales_per_shard": 1250000,
+  "hot_store_sales": 385174,
+  "ordinary_store_median_sales": 19278,
+  "hot_store_multiplier": 19.97997717605561,
+  "duplicates_pct_of_unique": 2.0,
+  "late_pct_of_unique": 1.00184,
+  "bronze_parquet_bytes": 173469325,
+  "bronze_parquet_files": 32,
+  "generation_s": 20.530256741,
+  "recorded_utc": "2026-12-01T06:05:53.648941+00:00",
+  "application_id": "local-1796105087050"
+}

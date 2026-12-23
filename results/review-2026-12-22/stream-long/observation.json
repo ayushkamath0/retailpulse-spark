@@ -1,0 +1,89 @@
+{
+  "cutoff_ms": 110882,
+  "batches": [
+    {
+      "batch": 0,
+      "start_ms": 220,
+      "duration_ms": 8826,
+      "input_rows": 0,
+      "end_offset_s": 0
+    },
+    {
+      "batch": 1,
+      "start_ms": 9083,
+      "duration_ms": 0,
+      "input_rows": 9000,
+      "end_offset_s": 9
+    },
+    {
+      "batch": 2,
+      "start_ms": 15995,
+      "duration_ms": 1159,
+      "input_rows": 6000,
+      "end_offset_s": 15
+    },
+    {
+      "batch": 3,
+      "start_ms": 25973,
+      "duration_ms": 996,
+      "input_rows": 10000,
+      "end_offset_s": 25
+    },
+    {
+      "batch": 4,
+      "start_ms": 35995,
+      "duration_ms": 1092,
+      "input_rows": 10000,
+      "end_offset_s": 35
+    },
+    {
+      "batch": 5,
+      "start_ms": 45987,
+      "duration_ms": 1053,
+      "input_rows": 10000,
+      "end_offset_s": 45
+    },
+    {
+      "batch": 6,
+      "start_ms": 55975,
+      "duration_ms": 979,
+      "input_rows": 10000,
+      "end_offset_s": 55
+    },
+    {
+      "batch": 7,
+      "start_ms": 66028,
+      "duration_ms": 1028,
+      "input_rows": 11000,
+      "end_offset_s": 66
+    },
+    {
+      "batch": 8,
+      "start_ms": 75989,
+      "duration_ms": 1000,
+      "input_rows": 9000,
+      "end_offset_s": 75
+    },
+    {
+      "batch": 9,
+      "start_ms": 86019,
+      "duration_ms": 1448,
+      "input_rows": 11000,
+      "end_offset_s": 86
+    },
+    {
+      "batch": 10,
+      "start_ms": 96013,
+      "duration_ms": 1158,
+      "input_rows": 10000,
+      "end_offset_s": 96
+    },
+    {
+      "batch": 11,
+      "start_ms": 105984,
+      "duration_ms": 1095,
+      "input_rows": 9000,
+      "end_offset_s": 105
+    }
+  ]
+}

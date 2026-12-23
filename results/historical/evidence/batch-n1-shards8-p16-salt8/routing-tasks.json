@@ -1,0 +1,207 @@
+{
+  "quantiles": [
+    0.5,
+    0.95,
+    1.0
+  ],
+  "duration": [
+    150.0,
+    211.0,
+    211.0
+  ],
+  "executorDeserializeTime": [
+    2.0,
+    3.0,
+    3.0
+  ],
+  "executorDeserializeCpuTime": [
+    2201900.0,
+    3144600.0,
+    3144600.0
+  ],
+  "executorRunTime": [
+    144.0,
+    206.0,
+    206.0
+  ],
+  "executorCpuTime": [
+    146940200.0,
+    208999700.0,
+    208999700.0
+  ],
+  "resultSize": [
+    7854.0,
+    7897.0,
+    7897.0
+  ],
+  "jvmGcTime": [
+    0.0,
+    4.0,
+    4.0
+  ],
+  "resultSerializationTime": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gettingResultTime": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "schedulerDelay": [
+    3.0,
+    4.0,
+    4.0
+  ],
+  "peakExecutionMemory": [
+    202112976.0,
+    202112976.0,
+    202112976.0
+  ],
+  "memoryBytesSpilled": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "diskBytesSpilled": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "inputMetrics": {
+    "bytesRead": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recordsRead": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "outputMetrics": {
+    "bytesWritten": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recordsWritten": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "shuffleReadMetrics": {
+    "readBytes": [
+      12765318.0,
+      15506666.0,
+      15506666.0
+    ],
+    "readRecords": [
+      644113.0,
+      782943.0,
+      782943.0
+    ],
+    "remoteBlocksFetched": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "localBlocksFetched": [
+      16.0,
+      16.0,
+      16.0
+    ],
+    "fetchWaitTime": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "remoteBytesRead": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "remoteBytesReadToDisk": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "totalBlocksFetched": [
+      16.0,
+      16.0,
+      16.0
+    ],
+    "remoteReqsDuration": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shufflePushReadMetricsDist": {
+      "corruptMergedBlockChunks": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mergedFetchFallbackCount": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remoteMergedBlocksFetched": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localMergedBlocksFetched": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remoteMergedChunksFetched": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localMergedChunksFetched": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remoteMergedBytesRead": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "localMergedBytesRead": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remoteMergedReqsDuration": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "shuffleWriteMetrics": {
+    "writeBytes": [
+      70319.0,
+      82879.0,
+      82879.0
+    ],
+    "writeRecords": [
+      3072.0,
+      3744.0,
+      3744.0
+    ],
+    "writeTime": [
+      843869.0,
+      1647503.0,
+      1647503.0
+    ]
+  }
+}

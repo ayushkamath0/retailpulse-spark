@@ -1,0 +1,14 @@
+{
+  "rows": 200000,
+  "slots": [
+    1,
+    2,
+    4
+  ],
+  "repeats": 3,
+  "partitions": 16,
+  "salt": 8,
+  "heap": "2g",
+  "seed": 43306330,
+  "order_seed": 17
+}

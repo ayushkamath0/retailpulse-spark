@@ -1,0 +1,9 @@
+{
+    "cpu":  "12th Gen Intel(R) Core(TM) i7-1255U",
+    "physical_cores":  10,
+    "logical_cpus":  12,
+    "physical_memory_bytes":  16876888064,
+    "windows_release":  "10",
+    "feature_version":  "25H2",
+    "windows_build":  "26200"
+}
