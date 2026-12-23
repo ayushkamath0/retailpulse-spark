@@ -39,7 +39,7 @@ test("Gold, time boundaries, region and store filters", async ({ page }) => {
     page.getByRole("img", { name: /Transactions by UTC time. 96/ }),
   ).toBeVisible();
   const dl = page.waitForEvent("download");
-  await page.getByLabel(/Export filtered/).click();
+  await page.getByRole("button", { name: /^Export CSV/ }).click();
   expect((await dl).suggestedFilename()).toMatch(/csv$/);
 });
 test("rankings, empty search, detail and peer", async ({ page }) => {

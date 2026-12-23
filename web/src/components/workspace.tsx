@@ -231,7 +231,7 @@ export default function Workspace() {
             {sales && (
               <Button
                 className="export"
-                aria-label="Export filtered store totals as CSV"
+                aria-label="Export CSV of filtered store totals"
                 disabled={!data?.stores.length}
                 onClick={() => data && download(data, f)}
               >
