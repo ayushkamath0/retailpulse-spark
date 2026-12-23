@@ -1,6 +1,6 @@
-# ShopFast · Retail sales pipeline
+# RetailPulse · Retail sales pipeline
 
-ShopFast uses **PySpark batch processing and Structured Streaming** to turn synthetic point-of-sale events from 500 stores into 15-minute sales reports. Both paths remove duplicate sales, join each store to its region and sum revenue in integer cents.
+RetailPulse uses **PySpark batch processing and Structured Streaming** to turn synthetic point-of-sale events from 500 stores into 15-minute sales reports. Both paths remove duplicate sales, join each store to its region and sum revenue in integer cents.
 
 [Pipeline code](pipeline.py) · [Test suite](tests/) · [Benchmark report](docs/REVIEW.md) · [Independent audit](docs/AUDIT.md)
 
@@ -27,7 +27,7 @@ flowchart TD
     J --> G["15-minute totals<br/>in Parquet"]
 ```
 
-- **Batch** — The busiest store receives about 20 times the median volume of an ordinary store. ShopFast splits that store's sales across eight salt buckets, then recombines the partial counts and sums.
+- **Batch** — The busiest store receives about 20 times the median volume of an ordinary store. RetailPulse splits that store's sales across eight salt buckets, then recombines the partial counts and sums.
 - **Streaming** — A 160-minute event-time watermark bounds deduplication state. Spark appends closed windows to Parquet. A [restart test](tests/test_streaming.py) checks that a new JVM recovers the open window, watermark and prior sale IDs from the checkpoint.
 
 Windows use UTC and exclude the end time. A sale at exactly 00:15 belongs to the 00:15–00:30 window. The [design notes](docs/ARCHITECTURE.md) explain the input assumptions and separate the implemented Spark pipeline from proposed services such as Kafka and Delta Lake.
@@ -48,7 +48,7 @@ On one WSL2 laptop, moving from one to eight local Spark slots reduced median ba
 
 ## Run locally
 
-The verified environment used Python 3.12.3, Java 17 and PySpark 4.0.3 on Ubuntu under WSL2. Run these commands in Bash from the project root.
+The verified environment used Python 3.12.3, Java 17 and PySpark 4.0.3 on Ubuntu under WSL2. Run these commands in Bash from the root of `retailpulse-spark`.
 
 ```bash
 python -m venv .venv

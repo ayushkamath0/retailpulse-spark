@@ -1,4 +1,4 @@
-# ShopFast engineering review · December 22, 2026
+# RetailPulse engineering review · December 22, 2026
 
 The fixed-volume experiment measures local Spark concurrency on one laptop. Each trial starts a fresh JVM. Its timer covers the Bronze filter, deduplication, broadcast join, selective salting, 15-minute aggregation and signature action. Startup, preparation, warmup, Gold file writes and UI collection are outside that interval. No cache flush or CPU pinning was performed.
 
@@ -94,7 +94,7 @@ The [separate 80 s diagnostic](../results/review-2026-12-22/stream-long/result.j
 Use the [README setup](../README.md) and fresh directories. The [December 1 report](BENCHMARKS.md) gives the earlier context. The first two commands below repeat the default-clock design with the current runner, which now also stores a second reading on Linux. The third uses the checked raw clock for the summary. Each batch series prepares its own data once.
 
 ```bash
-base=~/shopfast/review
+base=~/retailpulse/review
 python repeat_benchmark.py --work "$base/work/quick" --output "$base/runs/quick" \
   --rows 200000 --slots 1 2 4 --repeats 3 --heap 2g
 python repeat_benchmark.py --work "$base/work/full" --output "$base/runs/full" \

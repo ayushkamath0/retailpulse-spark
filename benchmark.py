@@ -63,7 +63,7 @@ def spark_session(args, directory):
         rocks + "allowFAllocate": "false",
         "spark.sql.warehouse.dir": (args.work / "warehouse").as_uri(),
     }
-    builder = SparkSession.builder.master(f"local[{args.slots}]").appName(f"ShopFast {args.case}")
+    builder = SparkSession.builder.master(f"local[{args.slots}]").appName(f"RetailPulse {args.case}")
     for key, value in settings.items():
         builder = builder.config(key, value)
     spark = builder.getOrCreate()

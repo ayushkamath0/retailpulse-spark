@@ -1,8 +1,10 @@
-# Benchmark report
+# RetailPulse benchmark report
 
 The [December 22 engineering review](REVIEW.md) covers the new repeated runs, clock investigation and local validation. Its evidence is in [results/review-2026-12-22](../results/review-2026-12-22/). All E1–E5 tables below describe the December 1 archive. The original CSVs retain their original fields. In E2–E4 the common eight-slot row carries extra columns copied from E1. Read `speedup`, `efficiency`, `karp_flatt` and `amdahl_prediction` only in E1. The current reporter isolates derived fields by experiment.
 
 ## Historical environment and methodology
+
+The original course project was called ShopFast. The overview below retains that name, and the [archived results](../results/historical/) are unchanged.
 
 ![Historical strong scaling, shuffle tuning and streaming results](benchmark-overview.png)
 

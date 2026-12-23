@@ -1,1 +1,1 @@
-"""ShopFast regression and integration tests."""
+"""RetailPulse regression and integration tests."""

@@ -12,7 +12,7 @@ class PipelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
-        cls.spark = (SparkSession.builder.master("local[2]").appName("shopfast-tests")
+        cls.spark = (SparkSession.builder.master("local[2]").appName("retailpulse-tests")
                      .config("spark.ui.enabled", "false")
                      .config("spark.ui.showConsoleProgress", "false")
                      .config("spark.sql.session.timeZone", "UTC")

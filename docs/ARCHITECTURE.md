@@ -1,4 +1,4 @@
-# Design notes
+# RetailPulse design notes
 
 ## Implemented local pipeline
 

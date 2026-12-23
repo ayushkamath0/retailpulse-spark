@@ -1,4 +1,4 @@
-# Publication audit · December 22, 2026
+# RetailPulse publication audit · December 22, 2026
 
 **Conditional go for a local Spark portfolio project.** The saved data supports the correctness and local timing claims below. The remaining publication decisions concern authorship, course redistribution, licensing and the scope of the Git repository.
 
