@@ -1,0 +1,43 @@
+{
+  "name": "retailpulse-web",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "data": "node scripts/prepare.mjs",
+    "dev": "npm run data && next dev --webpack",
+    "build": "npm run data && next build --webpack",
+    "test": "npm run data && tsx --test tests/*.test.ts",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
+    "lucide-react": "1.95.0",
+    "echarts": "6.1.0",
+    "@fontsource-variable/inter": "5.3.2",
+    "class-variance-authority": "0.7.1",
+    "tailwind-merge": "3.7.3",
+    "clsx": "2.1.1",
+    "@radix-ui/react-slot": "1.5.4",
+    "@radix-ui/react-popover": "1.4.1",
+    "@radix-ui/react-dialog": "1.3.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "tsx": "4.23.16",
+    "@playwright/test": "1.66.1",
+    "@axe-core/playwright": "4.14.1",
+    "hyparquet": "1.35.3",
+    "hyparquet-compressors": "1.1.5"
+  }
+}

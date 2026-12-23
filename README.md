@@ -1,30 +1,46 @@
-# RetailPulse · Retail sales pipeline
+# RetailPulse
 
-RetailPulse uses **PySpark batch processing and Structured Streaming** to turn synthetic point-of-sale events from 500 stores into 15-minute sales reports. Both paths remove duplicate sales, join each store to its region and sum revenue in integer cents.
+Explore one day of synthetic retail sales across **500 stores**. PySpark removes replays and precomputes 15-minute sales totals. The static Next.js dashboard uses DuckDB-Wasm to query those saved Parquet aggregates in your browser. No live Spark cluster is required.
 
-[Pipeline code](pipeline.py) · [Test suite](tests/) · [Benchmark report](docs/REVIEW.md) · [Independent audit](docs/AUDIT.md)
+**Live demo** · Deployment pending &nbsp; · &nbsp; [Run the dashboard](docs/DASHBOARD.md) · [Mobile view](docs/dashboard-mobile.png) · [Pipeline code](pipeline.py)
 
-## What the pipeline produced
+![RetailPulse sales overview with hourly revenue, regional shares and store rankings](docs/dashboard-desktop.png)
 
-| Full-volume batch | Verified result |
-| --- | ---: |
-| Input rows | 10,200,000 |
-| Replays removed | 200,000 |
-| Unique sales | 10,000,000 |
-| Store-window groups | 48,000 |
-| Total revenue | 1,000,729,596,556 cents |
+## Engineering results
 
-An independent query recomputed every group from the saved input using integer time buckets and decimal sums. All 48,000 rows matched the original Parquet output and both later runs. [See the correctness checks](docs/AUDIT.md).
+| Check | Verified result |
+| --- | --- |
+| Replay handling | 10,200,000 inputs → 10,000,000 unique sales |
+| Financial reconciliation | 1,000,729,596,556 cents across 48,000 independently matched groups |
+| Local scaling | **1.81×** speedup from one to eight slots, comparing three-run medians |
+| Validation | 21 pipeline tests and 33 recorded batch applications |
 
-## How it works
+[Benchmark report](docs/REVIEW.md) · [Independent audit](docs/AUDIT.md) · [Historical evidence](docs/BENCHMARKS.md)
+
+## Explore the dashboard
+
+Use Node.js 24 and npm from the repository root.
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Filter the UTC day, compare stores, inspect quality checks and benchmark trials, or query the full Gold table in SQL Explorer. The dashboard uses saved outputs. Spark is only needed to run pipeline tests or generate new experiments.
+
+[Build, data preparation, tests and deployment](docs/DASHBOARD.md)
+
+## Implemented architecture
 
 ```mermaid
 flowchart TD
-    B["Parquet files"] --> S["Deduplicate<br/>by sale_id"]
-    R["Rate stream"] --> S
-    S --> J["Join by store_id"]
-    D["500 stores<br/>and regions"] --> J
-    J --> G["15-minute totals<br/>in Parquet"]
+    B["Synthetic sales<br/>Bronze Parquet"] --> S["Silver<br/>Deduplicate and enrich"]
+    S --> G["Batch Gold<br/>15-minute Parquet"]
+    G --> D["DuckDB-Wasm<br/>Browser worker"]
+    D --> A["Next.js dashboard<br/>React and ECharts"]
+    R["Rate stream"] --> W["Watermarked deduplication<br/>and enrichment"]
+    W --> T["Streaming Gold<br/>Separate sink and checkpoint"]
 ```
 
 - **Batch** — The busiest store receives about 20 times the median volume of an ordinary store. RetailPulse splits that store's sales across eight salt buckets, then recombines the partial counts and sums.
@@ -46,7 +62,7 @@ On one WSL2 laptop, moving from one to eight local Spark slots reduced median ba
 
 **December 1 coursework** — The [original five experiments](docs/BENCHMARKS.md) used one sample per configuration. Their 2.76× speedup and short rate sweep are preserved separately in the [historical archive](results/historical/).
 
-## Run locally
+## Run the PySpark pipeline tests
 
 The verified environment used Python 3.12.3, Java 17 and PySpark 4.0.3 on Ubuntu under WSL2. Run these commands in Bash from the root of `retailpulse-spark`.
 
@@ -77,6 +93,10 @@ python repeat_benchmark.py \
 
 Inspect `summary.csv`, `trials.csv` and `batch-gold.parquet` in `runs/quick-01/`. The [full reproduction guide](docs/REVIEW.md#reproduction-and-evidence) includes both 10M runs and the streaming checks. For full volume, allow roughly 8 GiB of RAM, several GiB of disk and eight available logical slots. On WSL, use the native Linux filesystem for benchmark data.
 
-## Attribution and scope
+## Project background
 
-Course project designed by Ayush Kamath (CSCI 4330/6330, Parallel Processing Systems). AI assistance was used to implement, run and document the original prototype; the design ideas were Ayush's own. AI assistance also prepared this portfolio revision. All records are synthetic. This repository is a local research prototype, not a commercial product. No third-party datasets or live POS records are included.
+RetailPulse originated as a graduate-level parallel processing project at Middle Tennessee State University. Designed by Ayush Kamath, it explores scalable retail data processing, financial aggregation, stateful streaming, and performance optimization using reproducible synthetic workloads.
+
+AI-assisted development was used for implementation, testing, documentation, and repository refinement.
+
+Course · CSCI 4330/6330, Parallel Processing Systems. The [historical benchmark report](docs/BENCHMARKS.md) preserves the original coursework evidence.
