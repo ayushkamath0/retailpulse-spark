@@ -14,23 +14,33 @@ export function reset() {
 }
 async function connect() {
   const duck = await import("@duckdb/duckdb-wasm");
-  // The async Wasm worker may hang when an asset is blocked. Fail early.
-  const moduleURL = location.origin + "/generated/duckdb.wasm";
-  const asset = await fetch(moduleURL, { method: "HEAD" });
-  if (!asset.ok) throw Error("The WebAssembly module is unavailable");
+  const asset = await fetch("/generated/duckdb.wasm.gz");
+  if (!asset.ok || !asset.body)
+    throw Error("The WebAssembly module is unavailable");
+  // Native stream decompression keeps the JS thread free. Serve the worker an
+  // ordinary Wasm URL regardless of the static host's compression settings.
+  const stream = asset.body.pipeThrough(new DecompressionStream("gzip"));
+  const module = await new Response(stream, {
+    headers: { "Content-Type": "application/wasm" },
+  }).blob();
   const w = new Worker("/generated/db.worker.js");
   worker = w;
   const db = new duck.AsyncDuckDB(new duck.VoidLogger(), w);
-  await Promise.race([
-    db.instantiate(moduleURL),
-    new Promise<never>((_, reject) => {
-      w.addEventListener(
-        "error",
-        () => reject(Error("Database worker unavailable")),
-        { once: true },
-      );
-    }),
-  ]);
+  const moduleURL = URL.createObjectURL(module);
+  try {
+    await Promise.race([
+      db.instantiate(moduleURL),
+      new Promise<never>((_, reject) => {
+        w.addEventListener(
+          "error",
+          () => reject(Error("Database worker unavailable")),
+          { once: true },
+        );
+      }),
+    ]);
+  } finally {
+    URL.revokeObjectURL(moduleURL);
+  }
   await db.open({ query: { castBigIntToDouble: false } });
   const file = await fetch("/generated/gold.parquet");
   if (!file.ok) throw Error("Gold download failed");
@@ -40,7 +50,9 @@ async function connect() {
   );
   const c = await db.connect();
   await c.query("SET memory_limit='128MB'");
-  await c.query("SET custom_extension_repository='" + location.origin + "/generated'");
+  await c.query(
+    "SET custom_extension_repository='" + location.origin + "/generated'",
+  );
   await c.query("LOAD parquet");
   await c.query(`CREATE TABLE gold AS SELECT store_id,region_id, sales, total_cents,
      CAST(date_diff('minute', TIMESTAMP '2025-01-01', "window"."start") / 15 AS INTEGER) AS slot
@@ -82,13 +94,11 @@ export async function readSlice(f: Filters): Promise<Slice> {
         where +
         " GROUP BY 1 ORDER BY 1",
     );
-    return res
-      .toArray()
-      .map((v): Point => ({
-        id: Number(v.id),
-        sales: Number(v.sales),
-        cents: Number(v.cents),
-      }));
+    return res.toArray().map((v): Point => ({
+      id: Number(v.id),
+      sales: Number(v.sales),
+      cents: Number(v.cents),
+    }));
   }
   return { stores: await sums("store_id"), trend: await sums("slot") };
 }

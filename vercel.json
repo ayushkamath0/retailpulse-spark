@@ -6,7 +6,7 @@
   "outputDirectory": "web/out",
   "trailingSlash": true,
   "headers": [
-    {"source": "/generated/duckdb.wasm","headers":[{"key":"Content-Type","value":"application/wasm"},{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]},
+    {"source": "/generated/duckdb.wasm.gz","headers":[{"key":"Content-Type","value":"application/gzip"},{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]},
     {"source": "/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"no-referrer"}]}
   ]
 }

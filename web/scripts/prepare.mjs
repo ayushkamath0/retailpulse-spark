@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -128,7 +129,11 @@ mkdirSync(assets + "v1.5.4/wasm_mvp", { recursive: true });
 writeFileSync(destination, binary);
 
 const dist = "node_modules/@duckdb/duckdb-wasm/dist/";
-copyFileSync(dist + "duckdb-mvp.wasm", assets + "duckdb.wasm");
+// Keep cold transfers small on static hosts that do not compress large Wasm files.
+writeFileSync(
+  assets + "duckdb.wasm.gz",
+  gzipSync(readFileSync(dist + "duckdb-mvp.wasm"), { level: 9 }),
+);
 copyFileSync(dist + "duckdb-browser-mvp.worker.js", assets + "db.worker.js");
 writeFileSync("src/generated/initial.json", JSON.stringify({ stores, trend }));
 writeFileSync(

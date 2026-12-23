@@ -142,7 +142,8 @@ export function Period({
       }}
     >
       <PopoverTrigger asChild>
-        <Button aria-label="Date and time range">
+        <Button>
+          <span className="sr-only">Date and time range </span>
           <CalendarDays />
           {f.start === 0 && f.end === 96
             ? "Jan 1, 2025"

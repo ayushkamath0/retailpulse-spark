@@ -18,7 +18,7 @@ test("Gold, time boundaries, region and store filters", async ({ page }) => {
   await expect(metric(page, 1)).toHaveText("10,000,000");
   await expect(metric(page, 2)).toHaveText("$1,000.73");
   await expect(metric(page, 3)).toHaveText("500");
-  await page.getByLabel("Date and time range").click();
+  await page.getByRole("button", { name: /Date and time range/ }).click();
   await page
     .getByRole("combobox", { name: "End", exact: true })
     .selectOption("1");
@@ -90,7 +90,7 @@ test("direct links, theme, chart switching, SQL and limits", async ({
   await expect(page.getByText(/Enter one short SELECT/)).toBeVisible();
 });
 test("verified fallback and retry when assets fail", async ({ page }) => {
-  await page.route("**/duckdb.wasm", (route) => route.abort());
+  await page.route("**/duckdb.wasm.gz", (route) => route.abort());
   await page.goto("/");
   await expect(page.locator("footer")).toContainText("Verified grid");
   await selectStore(page, "000");
@@ -124,14 +124,21 @@ test("mobile, keyboard navigation and axe checks", async ({ page }) => {
   await expect(page.getByLabel("Open navigation")).toBeFocused();
 });
 
-test("saved first view stays usable during a cold start", async ({ page }) => {
+test("saved first view stays usable during a cold start", async ({
+  page,
+  baseURL,
+}) => {
   const external: string[] = [];
   page.on("request", (req) => {
-    if (req.url().startsWith("https:")) external.push(req.url().split("?")[0]);
+    const url = new URL(req.url());
+    if (url.protocol === "https:" && url.origin !== new URL(baseURL!).origin)
+      external.push(url.origin);
   });
   let release!: () => void;
-  const gate = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/duckdb.wasm", async (route) => {
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/duckdb.wasm.gz", async (route) => {
     await gate;
     await route.continue();
   });

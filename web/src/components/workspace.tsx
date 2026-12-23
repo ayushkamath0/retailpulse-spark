@@ -28,8 +28,10 @@ import { full, type Slice, type Filters, storeName } from "@/lib/model";
 import { readSlice, timeout, fallback, reset } from "@/lib/db";
 import initial from "@/generated/initial.json";
 import { Overview, Stores } from "./sales";
-const Evidence = dynamic(() => import("./evidence"));
-const Explorer = dynamic(() => import("./explorer"));
+// These interactive controls must not accept input before their handlers mount.
+const loading = () => <p role="status">Loading workspace…</p>;
+const Evidence = dynamic(() => import("./evidence"), { ssr: false, loading });
+const Explorer = dynamic(() => import("./explorer"), { ssr: false, loading });
 const sections = [
   ["", "Overview", LayoutDashboard, "Sales overview"],
   ["stores", "Store analytics", Store, "Store analytics"],
@@ -60,6 +62,7 @@ export default function Workspace() {
     sections.findIndex(([key]) => key === path),
   );
   const sales = index < 2;
+  const [mounted, setMounted] = useState(false);
   const [dark, theme] = useState(false),
     [mini, collapse] = useState(false),
     [open, drawer] = useState(false);
@@ -70,6 +73,7 @@ export default function Workspace() {
   const [focused, focus] = useState<number | null>(null);
   useEffect(() => {
     theme(document.documentElement.dataset.theme === "dark");
+    setMounted(true);
   }, []);
   useEffect(() => {
     drawer(false);
@@ -210,7 +214,8 @@ export default function Workspace() {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={dark ? "Use light theme" : "Use dark theme"}
+              disabled={!mounted}
+                aria-label={dark ? "Use light theme" : "Use dark theme"}
               onClick={() => {
                 document.documentElement.dataset.theme = dark
                   ? "light"
