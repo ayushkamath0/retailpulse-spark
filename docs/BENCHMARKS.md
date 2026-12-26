@@ -4,7 +4,7 @@ The [December 22 engineering review](REVIEW.md) covers the new repeated runs, cl
 
 ## Historical environment and methodology
 
-The original course project was called ShopFast. The overview below retains that name, and the [archived results](../results/historical/) are unchanged.
+I originally built **ShopFast** for a graduate parallel processing assignment at Middle Tennessee State University. I renamed the project **RetailPulse** for my portfolio. The chart below still uses the original ShopFast name, and the [archived benchmark results](../results/historical/) remain unchanged.
 
 ![Historical strong scaling, shuffle tuning and streaming results](benchmark-overview.png)
 

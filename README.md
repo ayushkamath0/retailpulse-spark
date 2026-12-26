@@ -95,7 +95,7 @@ Inspect `summary.csv`, `trials.csv` and `batch-gold.parquet` in `runs/quick-01/`
 
 ## Project background
 
-RetailPulse originated as a graduate-level parallel processing project at Middle Tennessee State University. Designed by Ayush Kamath, it explores scalable retail data processing, financial aggregation, stateful streaming, and performance optimization using reproducible synthetic workloads.
+Ayush Kamath originally developed **ShopFast** for a graduate parallel processing assignment at Middle Tennessee State University and renamed it **RetailPulse** for his portfolio. The project explores scalable retail data processing, financial aggregation, stateful streaming, and performance optimization using reproducible synthetic workloads.
 
 AI-assisted development was used for implementation, testing, documentation, and repository refinement.
 
