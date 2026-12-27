@@ -5,7 +5,8 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+  // Switch text and background together. Interpolating opposite themes loses contrast.
+  "btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-[border-color] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: { default: "solid", outline: "outline-btn", ghost: "ghost" },
