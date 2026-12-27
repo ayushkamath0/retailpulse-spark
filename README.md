@@ -10,6 +10,8 @@ Explore one day of synthetic retail sales across **500 stores**. PySpark removes
 
 ![RetailPulse sales overview with hourly revenue, regional shares and store rankings](docs/dashboard-desktop.png)
 
+**Dashboard reliability** · CSV downloads use the same filter selection as the displayed totals. Export waits for a matching result. A reset isolates late worker initialization and deadlines. Seven web unit tests and 14 Chrome and Firefox checks passed locally, including a [delayed selection and CSV comparison](web/tests/dashboard.spec.ts). The [worker regressions](web/tests/generation.test.ts) use simulated failures.
+
 ## Engineering results
 
 | Check | Verified result |
