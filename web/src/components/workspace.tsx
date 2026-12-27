@@ -67,7 +67,12 @@ export default function Workspace() {
     [mini, collapse] = useState(false),
     [open, drawer] = useState(false);
   const [f, set] = useState(full),
-    [data, update] = useState<Slice | null>(initial);
+    [result, update] = useState<{ key: string; rows: Slice } | null>({
+      key: JSON.stringify(full),
+      rows: initial,
+    });
+  const key = JSON.stringify(f);
+  const data = result?.key === key ? result.rows : null;
   const [state, status] = useState("Snapshot"),
     [retry, attempt] = useState(0);
   const [focused, focus] = useState<number | null>(null);
@@ -82,15 +87,16 @@ export default function Workspace() {
   }, [index]);
   useEffect(() => {
     if (!sales) return;
+    const consumer = new AbortController();
     let active = true;
     const base = f.start === 0 && f.end === 96 && f.store < 0 && f.region < 0;
-    update(base ? initial : null);
+    update(base ? { key, rows: initial } : null);
     status(base ? "Snapshot" : "Loading");
     async function load() {
       try {
-        const rows = await timeout(readSlice(f));
+        const rows = await timeout(readSlice(f), 35000, consumer.signal);
         if (active) {
-          update(rows);
+          update({ key, rows });
           status("DuckDB-Wasm");
         }
       } catch {
@@ -98,7 +104,7 @@ export default function Workspace() {
         try {
           const rows = await fallback(f);
           if (active) {
-            update(rows);
+            update({ key, rows });
             status("Verified grid");
           }
         } catch {
@@ -109,8 +115,9 @@ export default function Workspace() {
     load();
     return () => {
       active = false;
+      consumer.abort();
     };
-  }, [sales, f, retry]);
+  }, [sales, f, key, retry]);
   function change(v: Filters) {
     set(v);
     if (v.store !== f.store || v.region !== f.region) focus(null);
@@ -215,7 +222,7 @@ export default function Workspace() {
               variant="ghost"
               size="icon"
               disabled={!mounted}
-                aria-label={dark ? "Use light theme" : "Use dark theme"}
+              aria-label={dark ? "Use light theme" : "Use dark theme"}
               onClick={() => {
                 document.documentElement.dataset.theme = dark
                   ? "light"
@@ -232,7 +239,12 @@ export default function Workspace() {
               <Button
                 className="export"
                 aria-label="Export CSV of filtered store totals"
-                disabled={!data?.stores.length}
+                disabled={
+                  !mounted ||
+                  !data?.stores.length ||
+                  state === "Loading" ||
+                  state === "Snapshot"
+                }
                 onClick={() => data && download(data, f)}
               >
                 <Download />
@@ -247,6 +259,8 @@ export default function Workspace() {
               <h1>{sections[index][3]}</h1>
               {sales && (
                 <p>
+                  Saved synthetic Gold snapshot · No live Spark processing
+                  <br />
                   January 1, 2025 ·{" "}
                   {f.start || f.end !== 96 ? "Selected windows" : "Full day"} ·
                   UTC

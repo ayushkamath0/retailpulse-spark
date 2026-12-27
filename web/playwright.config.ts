@@ -16,7 +16,13 @@ export default defineConfig({
     reuseExistingServer: true,
   },
   projects: [
-    { name: "chrome", use: { browserName: "chromium", channel: "chrome" } },
+    {
+      name: "chrome",
+      use: {
+        browserName: "chromium",
+        channel: process.env.CI ? undefined : "chrome",
+      },
+    },
     { name: "firefox", use: { browserName: "firefox" } },
   ],
 });

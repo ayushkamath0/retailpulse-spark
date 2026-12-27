@@ -3,18 +3,21 @@ import { condition, validateSQL } from "./model";
 import type { AsyncDuckDBConnection } from "@duckdb/duckdb-wasm";
 
 type Connection = AsyncDuckDBConnection;
+let generation = new AbortController();
 let unavailable = false;
 let ready: Promise<Connection> | undefined;
 let worker: Worker | undefined;
 export function reset() {
+  generation.abort();
+  generation = new AbortController();
   worker?.terminate();
   worker = undefined;
   ready = undefined;
   unavailable = false;
 }
-async function connect() {
+async function connect(signal: AbortSignal) {
   const duck = await import("@duckdb/duckdb-wasm");
-  const asset = await fetch("/generated/duckdb.wasm.gz");
+  const asset = await fetch("/generated/duckdb.wasm.gz", { signal });
   if (!asset.ok || !asset.body)
     throw Error("The WebAssembly module is unavailable");
   // Native stream decompression keeps the JS thread free. Serve the worker an
@@ -23,6 +26,7 @@ async function connect() {
   const module = await new Response(stream, {
     headers: { "Content-Type": "application/wasm" },
   }).blob();
+  signal.throwIfAborted();
   const w = new Worker("/generated/db.worker.js");
   worker = w;
   const db = new duck.AsyncDuckDB(new duck.VoidLogger(), w);
@@ -42,7 +46,7 @@ async function connect() {
     URL.revokeObjectURL(moduleURL);
   }
   await db.open({ query: { castBigIntToDouble: false } });
-  const file = await fetch("/generated/gold.parquet");
+  const file = await fetch("/generated/gold.parquet", { signal });
   if (!file.ok) throw Error("Gold download failed");
   await db.registerFileBuffer(
     "gold.parquet",
@@ -75,12 +79,15 @@ async function connect() {
 function connection() {
   if (unavailable)
     throw Error("DuckDB unavailable. Retry from Overview or reload the page.");
-  if (!ready)
-    ready = connect().catch((error) => {
+  if (!ready) {
+    const { signal } = generation;
+    ready = connect(signal).catch((error) => {
+      if (signal.aborted) throw error;
       unavailable = true;
       worker?.terminate();
       throw error;
     });
+  }
   return ready;
 }
 export async function readSlice(f: Filters): Promise<Slice> {
@@ -114,14 +121,27 @@ export async function explore(source: string) {
     ),
   };
 }
-export function timeout<T>(task: Promise<T>, ms = 35000) {
+export function timeout<T>(
+  task: Promise<T>,
+  ms = 35000,
+  consumer?: AbortSignal,
+) {
+  const { signal } = generation;
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => {
-      reset();
-      unavailable = true;
+      if (!signal.aborted && !consumer?.aborted) {
+        reset();
+        unavailable = true;
+      }
       reject(Error("Query timed out. Retry or simplify your query."));
     }, ms);
-    task.then(resolve, reject).finally(() => clearTimeout(timer));
+    task
+      .then(
+        (value) =>
+          signal.aborted ? reject(Error("Connection reset")) : resolve(value),
+        reject,
+      )
+      .finally(() => clearTimeout(timer));
   });
 }
 export function fallback(f: Filters): Promise<Slice> {

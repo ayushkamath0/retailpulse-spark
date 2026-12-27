@@ -493,33 +493,42 @@ export function Stores({
   focus: (id: number | null) => void;
 }) {
   const [peer, compare] = useState(-1),
-    [rows, set] = useState<Slice[]>([]),
+    [comparison, set] = useState<{ key: string; rows: Slice[] }>(),
     [error, fail] = useState(false);
   const id = focused ?? -1;
+  const key = JSON.stringify([f, id, peer]);
+  const rows = comparison?.key === key ? comparison.rows : [];
   useEffect(() => {
     if (id < 0) return;
     let current = true;
     window.scrollTo(0, 0);
-    set([]);
+    const consumer = new AbortController();
+    set(undefined);
     fail(false);
     Promise.all(
       [id, peer]
         .filter((i) => i >= 0)
         .map((store) => {
           const filter = { ...f, store, region: -1 };
-          return timeout(readSlice(filter)).catch(() => fallback(filter));
+          return timeout(readSlice(filter), 35000, consumer.signal).catch(
+            () => {
+              consumer.signal.throwIfAborted();
+              return fallback(filter);
+            },
+          );
         }),
     )
       .then((v) => {
-        if (current) set(v);
+        if (current) set({ key, rows: v });
       })
       .catch(() => {
         if (current) fail(true);
       });
     return () => {
       current = false;
+      consumer.abort();
     };
-  }, [id, peer, f]);
+  }, [id, peer, f, key]);
   if (id < 0)
     return (
       <>

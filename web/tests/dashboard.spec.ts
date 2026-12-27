@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const ready = async (page: Page) =>
@@ -14,6 +15,8 @@ const selectStore = async (page: Page, n: string, label = "Store") => {
 test("Gold, time boundaries, region and store filters", async ({ page }) => {
   await page.goto("/");
   await ready(page);
+  if (process.env.RP_REVIEW)
+    await page.screenshot({ path: "../../evidence/retail-desktop.png" });
   await expect(metric(page, 0)).toHaveText("$10,007,295,965.56");
   await expect(metric(page, 1)).toHaveText("10,000,000");
   await expect(metric(page, 2)).toHaveText("$1,000.73");
@@ -81,7 +84,10 @@ test("direct links, theme, chart switching, SQL and limits", async ({
   await page.goto("/sql/");
   await page.getByText("Reconcile").click();
   await page.getByText("Run query").click();
-  await expect(page.locator("tbody")).toContainText("1000729596556");
+  for (const value of ["48000", "10000000", "1000729596556"])
+    await expect(
+      page.getByRole("cell", { name: value, exact: true }),
+    ).toBeVisible();
   await page.getByLabel("SQL query").fill("SELECT * FROM gold");
   await page.getByText("Run query").click();
   await expect(page.locator("tbody tr")).toHaveCount(100);
@@ -106,6 +112,8 @@ test("mobile, keyboard navigation and axe checks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await ready(page);
+  if (process.env.RP_REVIEW)
+    await page.screenshot({ path: "../../evidence/retail-mobile.png" });
   await expect(page.locator("canvas")).toHaveCount(2);
   for (const mode of ["light", "dark"]) {
     if (mode === "dark") await page.getByLabel("Use dark theme").click();
@@ -151,4 +159,34 @@ test("saved first view stays usable during a cold start", async ({
   await ready(page);
   await expect(metric(page, 1)).toHaveText("19,157");
   expect(external).toEqual([]);
+});
+
+test("delayed Gold and navigation never export an obsolete selection", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/gold.parquet", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/");
+  const csv = page.getByLabel("Export CSV of filtered store totals");
+  await selectStore(page, "001");
+  await expect(csv).toBeDisabled();
+  await page.getByRole("link", { name: "Data quality" }).click();
+  await page.getByRole("link", { name: "Overview" }).click();
+  await selectStore(page, "000");
+  await expect(csv).toBeDisabled();
+  release();
+  await ready(page);
+  await expect(metric(page, 1)).toHaveText("385,174");
+  const download = page.waitForEvent("download");
+  await csv.click();
+  const rows = readFileSync(await (await download).path(), "utf8")
+    .trim()
+    .split("\n");
+  expect(rows.slice(1)).toEqual(["0,0,385174,38549326302,0,96"]);
 });

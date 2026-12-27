@@ -1,8 +1,12 @@
 # RetailPulse
 
+[![CI](https://github.com/ayushkamath0/retailpulse-spark/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushkamath0/retailpulse-spark/actions/workflows/ci.yml)
+
 Explore one day of synthetic retail sales across **500 stores**. PySpark removes replays and precomputes 15-minute sales totals. The static Next.js dashboard uses DuckDB-Wasm to query those saved Parquet aggregates in your browser. No live Spark cluster is required.
 
 [**Open the live dashboard**](https://retailpulse-spark.vercel.app/) &nbsp; · &nbsp; [Run the dashboard](docs/DASHBOARD.md) · [Mobile view](docs/dashboard-mobile.png) · [Pipeline code](pipeline.py)
+
+**60-second walkthrough** · I built the pipeline and dashboard for a graduate assignment that explicitly incorporated AI-assisted development. Open **Data quality** to trace 10.2M synthetic inputs through removal of 200K replay rows. In **SQL explorer**, choose **Reconcile** and **Run query**. Expect 48,000 windows, 10,000,000 sales and 1,000,729,596,556 cents from saved Gold. Compare the local runs in **Performance**.
 
 ![RetailPulse sales overview with hourly revenue, regional shares and store rankings](docs/dashboard-desktop.png)
 
